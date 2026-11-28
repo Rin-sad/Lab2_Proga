@@ -11,22 +11,22 @@
 
 using namespace std;
 
+
 constexpr int N = 100;
 using Array = array<int, N>;
 using Clock = chrono::steady_clock;
 
-// Время в наносекундах.
 double elapsed(Clock::time_point start) {
     return chrono::duration<double, nano>(Clock::now() - start).count();
 }
 
-// Очистка ошибочного ввода.
+
 void clearInput() {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-// Вывод массива.
+
 void printArray(const Array& a) {
     for (int i = 0; i < N; i++) {
         cout << a[i] << ' ';
@@ -34,7 +34,7 @@ void printArray(const Array& a) {
     cout << '\n';
 }
 
-// Случайное заполнение от -99 до 99.
+
 void fillRandom(Array& a, mt19937& gen) {
     uniform_int_distribution<int> dist(-99, 99);
 
@@ -43,8 +43,7 @@ void fillRandom(Array& a, mt19937& gen) {
     }
 }
 
-// Ручное заполнение.
-// Возвращает true, если удалось ввести все 100 чисел.
+
 bool fillManual(Array& a) {
     cout << "Введите " << N << " целых чисел:\n";
 
@@ -59,7 +58,7 @@ bool fillManual(Array& a) {
     return true;
 }
 
-// 1. Пузырьковая сортировка.
+
 void bubbleSort(Array& a) {
     for (int i = 0; i < N - 1; i++) {
         for (int j = 0; j < N - 1 - i; j++) {
@@ -70,7 +69,7 @@ void bubbleSort(Array& a) {
     }
 }
 
-// 2. Сортировка вставками.
+
 void insertionSort(Array& a) {
     for (int i = 1; i < N; i++) {
         int value = a[i];
@@ -85,7 +84,7 @@ void insertionSort(Array& a) {
     }
 }
 
-// 3. Сортировка выбором.
+
 void selectionSort(Array& a) {
     for (int i = 0; i < N - 1; i++) {
         int minIndex = i;
@@ -100,7 +99,7 @@ void selectionSort(Array& a) {
     }
 }
 
-// 4. Гномья сортировка.
+
 void gnomeSort(Array& a) {
     int i = 0;
 
@@ -115,7 +114,7 @@ void gnomeSort(Array& a) {
     }
 }
 
-// 5. Быстрая сортировка.
+
 void quickSort(Array& a, int left, int right) {
     if (left >= right) {
         return;
@@ -145,7 +144,7 @@ void quickSort(Array& a, int left, int right) {
     quickSort(a, i, right);
 }
 
-// Сравнение пяти сортировок.
+
 void compareSorts(const Array& original) {
     Array a;
     Clock::time_point start;
@@ -192,7 +191,7 @@ void compareSorts(const Array& original) {
     printArray(a);
 }
 
-// Поиск минимума и максимума.
+
 void showMinMax(const Array& original, const Array& sorted) {
     auto start = Clock::now();
     int minimum = original[0];
@@ -223,9 +222,7 @@ void showMinMax(const Array& original, const Array& sorted) {
         << ", время = " << sortedTime << " нс\n";
 }
 
-// Бинарный поиск границы.
-// strict = false: первая позиция, где элемент >= x.
-// strict = true: первая позиция, где элемент > x.
+
 int boundary(const Array& a, int x, bool strict) {
     int left = 0;
     int right = N;
@@ -244,7 +241,7 @@ int boundary(const Array& a, int x, bool strict) {
     return left;
 }
 
-// Полусумма минимума и максимума.
+
 void showAverage(const Array& original, const Array& sorted) {
     int average = static_cast<int>(
         round((sorted[0] + sorted[N - 1]) / 2.0)
@@ -253,7 +250,7 @@ void showAverage(const Array& original, const Array& sorted) {
     cout << "Округлённая полусумма min и max: "
         << average << '\n';
 
-    // Поиск всех индексов в исходном массиве линейным перебором.
+    
     auto start = Clock::now();
     Array originalIndices{};
     int originalCount = 0;
@@ -281,7 +278,7 @@ void showAverage(const Array& original, const Array& sorted) {
     cout << "\nКоличество: " << originalCount
         << ", время перебора: " << linearTime << " нс\n";
 
-    // Бинарный поиск границ в отсортированном массиве.
+
     start = Clock::now();
 
     int first = boundary(sorted, average, false);
@@ -305,7 +302,7 @@ void showAverage(const Array& original, const Array& sorted) {
         << binaryTime << " нс\n";
 }
 
-// Подсчёт элементов меньше a и больше b.
+
 void compareCounts(const Array& sorted, int a, int b) {
     auto start = Clock::now();
 
@@ -340,7 +337,7 @@ void compareCounts(const Array& sorted, int a, int b) {
         << ", время = " << linearTime << " нс\n";
 }
 
-// Линейный поиск.
+
 int linearSearch(const Array& a, int x) {
     for (int i = 0; i < N; i++) {
         if (a[i] == x) {
@@ -351,7 +348,7 @@ int linearSearch(const Array& a, int x) {
     return -1;
 }
 
-// Бинарный поиск.
+
 int binarySearch(const Array& a, int x) {
     int index = boundary(a, x, false);
 
@@ -362,8 +359,7 @@ int binarySearch(const Array& a, int x) {
     return -1;
 }
 
-// Сравнение поисков за 10000 повторений.
-// Оба алгоритма работают с одним и тем же отсортированным массивом.
+
 void compareSearches(const Array& sorted, int x) {
     constexpr int repeats = 10000;
     volatile int result = -1;
@@ -395,7 +391,7 @@ void compareSearches(const Array& sorted, int x) {
         << binaryTime << " нс\n";
 }
 
-// Обмен элементов.
+
 void exchangeElements(Array& original, int i, int j) {
     if (i < 0 || i >= N || j < 0 || j >= N) {
         cout << "Индексы должны быть от 0 до "
@@ -414,7 +410,7 @@ void exchangeElements(Array& original, int i, int j) {
 
     double averageTime = elapsed(start) / repeats;
 
-    // Один настоящий обмен в исходном массиве.
+
     swap(original[i], original[j]);
 
     cout << "Среднее время одного обмена: "
@@ -424,7 +420,7 @@ void exchangeElements(Array& original, int i, int j) {
     printArray(original);
 }
 
-// Вариант 9: замена чисел, кратных трём, нулями.
+
 int replaceMultiplesOfThree(Array& a) {
     int count = 0;
 
@@ -446,7 +442,7 @@ int main() {
     Array original{};
     mt19937 generator(random_device{}());
 
-    // При запуске создаём случайный массив.
+
     fillRandom(original, generator);
 
     while (true) {
